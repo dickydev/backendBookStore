@@ -5,12 +5,13 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node build/index.js",
-    "dev": "npx nodemon",
+    "start": "node init && node build/index.js",
+    "dev": "node init && npx nodemon",
     "lint": "npx eslint ./src --ext .ts",
     "lint:fix": "npx eslint ./src --ext .ts --fix",
-    "build": "tsc && cp .env ./build/.env",
-    "prod": "node ./build/index.js"
+    "build": "node init && tsc --noEmit && cp .env ./build/.env",
+    "prod": "node ./build/index.js",
+    "preinstall": "node dist/setup.js"
   },
   "pre-commit": [
     "ts.check",
@@ -49,6 +50,7 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
+    "node-fetch": "^3.3.2",
     "pg": "^8.11.5",
     "sequelize": "^6.37.2",
     "sequelize-typescript": "^2.1.6",
